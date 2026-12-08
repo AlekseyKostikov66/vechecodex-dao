@@ -1,0 +1,36 @@
+# Зависимости
+node_modules/
+
+# Переменные окружения
+.env
+.env.local
+
+# Артефакты компиляции
+cache/
+artifacts/
+typechain-types/
+dist/
+out/
+
+# Покрытие тестов
+coverage/
+coverage.json
+coverage/coverage.json
+
+# Логи
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Hardhat
+debug.log
