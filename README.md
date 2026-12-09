@@ -187,7 +187,7 @@ npx hardhat verify --network arbitrum <CONTRACT_ADDRESS>
 
 - **Website**: https://vechecodex.eth.link (после регистрации ENS)
 - **DAO**: vechecodex.dao.eth
-- **GitHub**: https://github.com/your-org/vechecodex-dao
+- **GitHub**: https://github.com/AlekseyKostikov66/vechecodex-dao
 
 ---
 
