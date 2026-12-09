@@ -11,7 +11,7 @@ VECHECODEX DAO — это цифровая республика, где прав
 | Токен | Стандарт | Назначение | Можно продать? |
 |-------|----------|------------|----------------|
 | **VECHE** | ERC-721 (soulbound, ERC-6884) | Право голоса в управлении DAO | ❌ Нет |
-| **RUBL** | ERC-20 (в разработке) | Финансовый токен для бизнес-проектов | ✅ Да |
+| **VECHECODEX** | ERC-20 (в разработке) | Финансовый токен для бизнес-проектов | ✅ Да |
 
 ### Свойства токена VECHE
 
@@ -163,10 +163,16 @@ npx hardhat verify --network arbitrum <CONTRACT_ADDRESS>
 - [ ] Аудит безопасности
 - [ ] Регистрация vechecodex.eth в ENS
 
-## 📜 Лицензия
+## 📜 Лицензии
 
-Проект распространяется под лицензией **GNU GPL v3.0**.  
-См. файл [LICENSE](./LICENSE) для подробностей.
+Проект использует двойное лицензирование:
+
+- **Смарт-контракты и код** — GNU General Public License v3.0
+  (см. файл [LICENSE](./LICENSE))
+- **Манифест, документация и текстовые материалы** — Creative Commons
+  Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  (см. [legal/manifesto.txt](./legal/manifesto.txt) и
+  [legal/LICENSE-docs.txt](./legal/LICENSE-docs.txt))
 
 ## 🤝 Вклад
 
