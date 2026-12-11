@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Голосование — VECHECODEX</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #fafaf7;
+            color: #1a1a1a;
+            line-height: 1.7;
+        }
+        header {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo { color: #b8860b; text-decoration: none; font-size: 1.5em; font-weight: bold; }
+        nav a { color: #fff; text-decoration: none; margin-left: 25px; }
+        nav a:hover { color: #b8860b; }
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .page-title {
+            color: #5c2e00;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px double #b8860b;
+        }
+        .proposal {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-left: 4px solid #b8860b;
+        }
+        .proposal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .proposal-title {
+            color: #5c2e00;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .proposal-status {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .status-active { background: #d4edda; color: #155724; }
+        .status-ended { background: #e2e3e5; color: #383d41; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .proposal-desc {
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .vote-bar {
+            display: flex;
+            height: 30px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background: #e2e3e5;
+        }
+        .vote-yes { background: #2d7d46; }
+        .vote-no { background: #8b0000; }
+        .vote-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .vote-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: opacity 0.3s;
+        }
+        .btn:hover { opacity: 0.8; }
+        .btn-yes { background: #2d7d46; color: #fff; }
+        .btn-no { background: #8b0000; color: #fff; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+        .empty-state h3 { color: #5c2e00; margin-bottom: 15px; }
+        .info-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">⚖️ VECHECODEX.ETH</a>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="verification.html">Верификация</a>
+        <a href="dashboard.html">Кабинет</a>
+        <a href="voting.html">Голосование</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1 class="page-title">🗳️ Активные голосования</h1>
+
+    <div class="info-box">
+        <strong>⚠️ Демо-режим.</strong> DAO ещё не развёрнут на Arbitrum. Здесь будут отображаться реальные пропозалы после деплоя VecheVotingPlugin.
+    </div>
+
+    <div id="proposals-list">
+        <!-- Заглушка пропозала -->
+        <div class="proposal">
+            <div class="proposal-header">
+                <div class="proposal-title">Пример пропозала #1</div>
+                <div class="proposal-status status-pending">Ожидает деплоя</div>
+            </div>
+            <div class="proposal-desc">
+                Это демонстрационный пропозал. После развёртывания DAO на Arbitrum Sepolia здесь будут отображаться реальные предложения от участников. 
+                Для создания пропозала необходимо иметь токен VECHE и пройти верификацию.
+            </div>
+            <div class="vote-bar">
+                <div class="vote-yes" style="width: 0%;"></div>
+                <div class="vote-no" style="width: 0%;"></div>
+            </div>
+            <div class="vote-stats">
+                <span>✅ За: 0 (0%)</span>
+                <span>❌ Против: 0 (0%)</span>
+                <span>Кворум: 0/81%</span>
+            </div>
+            <div class="vote-buttons">
+                <button class="btn btn-yes" disabled>Голосовать ЗА</button>
+                <button class="btn btn-no" disabled>Голосовать ПРОТИВ</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-state" style="margin-top: 40px;">
+        <h3>📋 Как создать пропозал?</h3>
+        <p>1. Получите токен VECHE через верификацию<br>
+           2. Перейдите в личный кабинет<br>
+           3. Нажмите «Создать пропозал»<br>
+           4. Опишите предложение и установите срок голосования<br>
+           5. Дождитесь голосования сообщества (порог одобрения — 81%)</p>
+    </div>
+</div>
+
+<script>
+    // Заглушка: в реальном приложении здесь будет загрузка пропозалов из VecheVotingPlugin
+    console.log('Voting page loaded. DAO not deployed yet.');
+</script>
+
+</body>
+</html>
