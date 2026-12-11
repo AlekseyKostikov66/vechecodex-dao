@@ -8,16 +8,20 @@ const PRIVATE_KEY = process.env.PRIVATE_KEY || "";
 const ARBISCAN_API_KEY = process.env.ARBISCAN_API_KEY || "";
 
 const config: HardhatUserConfig = {
-  solidity: {
-    version: "0.8.26",
-    settings: {
-      evmVersion: "cancun",
-      optimizer: {
-        enabled: true,
-        runs: 200,
+solidity: {
+  version: "0.8.26",
+  settings: {
+    evmVersion: "cancun",
+    optimizer: {
+      enabled: true,
+      runs: 200,
+      details: {
+        yul: true,
       },
     },
+    viaIR: true,
   },
+},
   networks: {
     hardhat: {
       chainId: 421614,
