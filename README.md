@@ -8,11 +8,18 @@ VECHECODEX DAO — это цифровая республика, где прав
 
 ### Два типа токенов
 
+<<<<<<< HEAD
 | Актив | Тип | Назначение | Можно продать? |
 |-------|-----|------------|----------------|
 | **VECHE** | ERC-721 (Soulbound / ERC-6884) | Право голоса в управлении DAO | ❌ Нет |
 | **ETH** | Нативная криптовалюта | Казна DAO, инвестиции, гранты | ✅ Да (нативно) |
 | **KOP** | Off-chain поинты (репутация) | Геймификация, микро-вознаграждения | ❌ Нет |
+=======
+| Токен | Стандарт | Назначение | Можно продать? |
+|-------|----------|------------|----------------|
+| **VECHE** | ERC-721 (soulbound, ERC-6884) | Право голоса в управлении DAO | ❌ Нет |
+| **ETH** | ERC-20 (в разработке) | Финансовый токен для бизнес-проектов | ✅ Да |
+>>>>>>> a35535b60b9b1321ba1a6cd6a40548d342a1c465
 
 ### Свойства токена VECHE
 
@@ -27,6 +34,7 @@ VECHECODEX DAO — это цифровая республика, где прав
 ```
 vechecodex-dao/
 ├── contracts/
+<<<<<<< HEAD
 │   ├── VecheToken.sol                      # Основной soulbound токен (ERC-6884)
 │   ├── plugins/
 │   │   └── VecheVotingPlugin.sol           # Кастомный плагин голосования для Aragon
@@ -63,11 +71,40 @@ vechecodex-dao/
 
 - **Solidity 0.8.26** — язык смарт-контрактов
 - **Hardhat** — среда разработки и тестирования
+=======
+│   ├── VecheToken.sol                 # Основной soulbound токен
+│   └── verifiers/
+│       ├── IVerifier.sol              # Интерфейс верификатора
+│       └── GitcoinPassportVerifier.sol # Верификатор Gitcoin Passport
+├── scripts/
+│   ├── 01-deploy-verifiers.ts         # Деплой верификаторов
+│   ├── 02-deploy-token.ts             # Деплой токена VECHE
+│   ├── 03-create-dao.ts               # Создание DAO в Aragon
+│   └── 04-setup-dao.ts                # Настройка DAO
+├── test/
+│   └── VecheToken.test.ts             # Тесты контракта
+├── hardhat.config.ts                  # Конфигурация Hardhat
+├── package.json                       # Зависимости проекта
+├── tsconfig.json                      # Конфигурация TypeScript
+├── .env.example                       # Шаблон переменных окружения
+├── .gitignore                         # Игнорируемые файлы
+├── README.md                          # Документация (этот файл)
+└── LICENSE                            # Лицензия GPL-3.0
+```
+
+## 🛠️ Технологический стек
+
+- **Solidity 0.8.20** — язык смарт-контрактов
+- **Hardhat** — среда разработки
+>>>>>>> a35535b60b9b1321ba1a6cd6a40548d342a1c465
 - **Aragon OSx v1.3.0** — фреймворк для DAO
 - **OpenZeppelin Contracts v5** — безопасные базовые контракты
 - **Arbitrum One** — L2 сеть для низких комиссий
 - **TypeScript** — скрипты и тесты
+<<<<<<< HEAD
 - **OpenTimestamps** — фиксация авторства в блокчейне Bitcoin
+=======
+>>>>>>> a35535b60b9b1321ba1a6cd6a40548d342a1c465
 
 ## 🚀 Быстрый старт
 
@@ -145,6 +182,7 @@ npx hardhat verify --network arbitrum <CONTRACT_ADDRESS>
 1. **`vechecodex.eth`** — основной бренд (через [app.ens.domains](https://app.ens.domains))
 2. **`vechecodex.dao.eth`** — технический адрес DAO (регистрируется автоматически при создании DAO через Aragon)
 
+<<<<<<< HEAD
 ##📜 Манифест и авторство
 
 Манифест проекта зафиксирован в блокчейне Bitcoin через OpenTimestamps и распространяется под лицензией Creative Commons BY-SA 4.0.
@@ -154,13 +192,18 @@ npx hardhat verify --network arbitrum <CONTRACT_ADDRESS>
 📋 Инструкция по проверке: legal/README-legal.md
 🌐 Онлайн-версия: https://alekseykostikov66.github.io/vechecodex-dao/
 
+=======
+>>>>>>> a35535b60b9b1321ba1a6cd6a40548d342a1c465
 ## 🔐 Безопасность
 
 - Перед mainnet деплоем **обязательно проведите аудит** смарт-контрактов
 - Используйте мультисиг (Gnosis Safe) для управления DAO
 - Проверьте актуальность адресов Aragon OSx на https://devs.aragon.org/docs/osx/deployments/
 - Храните приватные ключи в аппаратных кошельках
+<<<<<<< HEAD
 - Никогда не коммитьте файл .env в репозиторий
+=======
+>>>>>>> a35535b60b9b1321ba1a6cd6a40548d342a1c465
 
 ## 📊 Адреса контрактов
 
@@ -169,13 +212,17 @@ npx hardhat verify --network arbitrum <CONTRACT_ADDRESS>
 | Контракт | Arbitrum Sepolia | Arbitrum One |
 |----------|------------------|--------------|
 | GitcoinPassportVerifier | `TBD` | `TBD` |
+<<<<<<< HEAD
 | WorldIDVerifier | `TBD` | `TBD` |
 | WebOfTrustVerifier | `TBD` | `TBD` |
+=======
+>>>>>>> a35535b60b9b1321ba1a6cd6a40548d342a1c465
 | VecheToken | `TBD` | `TBD` |
 | DAO (Aragon) | `TBD` | `TBD` |
 
 ## 🗺️ Дорожная карта
 
+<<<<<<< HEAD
 ✅ Завершено
 
 Ядро: VecheToken (ERC-6884 soulbound)
@@ -193,6 +240,20 @@ Voting Plugin для Aragon (VecheVotingPlugin.sol)
 Интеграция с The Graph для индексации
 Аудит безопасности
 Регистрация vechecodex.eth в ENS
+=======
+- [x] Ядро: VecheToken (ERC-6884 soulbound)
+- [x] Верификатор Gitcoin Passport
+- [x] Интеграция с Aragon OSx
+- [x] Развёртывание на Arbitrum
+- [ ] Верификатор World ID (ZK-proof)
+- [ ] Верификатор Web of Trust
+- [ ] Финансовый токен VECHECODEX (ERC-20)
+- [ ] Voting Plugin для Aragon
+- [ ] Frontend (React + wagmi)
+- [ ] Интеграция с The Graph
+- [ ] Аудит безопасности
+- [ ] Регистрация vechecodex.eth в ENS
+>>>>>>> a35535b60b9b1321ba1a6cd6a40548d342a1c465
 
 ## 📜 Лицензии
 
@@ -214,6 +275,7 @@ Voting Plugin для Aragon (VecheVotingPlugin.sol)
 4. Запушьте в ветку (`git push origin feature/amazing-feature`)
 5. Откройте Pull Request
 
+<<<<<<< HEAD
 ## 📞 Контакты и ресурсы
 
 🌐 Сайт проекта: https://alekseykostikov66.github.io/vechecodex-dao/
@@ -225,4 +287,14 @@ Voting Plugin для Aragon (VecheVotingPlugin.sol)
 ---
 
 VECHECODEX DAO © 2026 Aleksey Kostikov. Возвращение Вече.
+=======
+## 📞 Контакты
+
+- **Website**: https://vechecodex.eth.link (после регистрации ENS)
+- **DAO**: vechecodex.dao.eth
+- **GitHub**: https://github.com/AlekseyKostikov66/vechecodex-dao
+
+---
+
+>>>>>>> a35535b60b9b1321ba1a6cd6a40548d342a1c465
 > *«Вече — это собрание свободных граждан, где голос каждого имеет значение»*
