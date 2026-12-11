@@ -27,36 +27,41 @@ VECHECODEX DAO — это цифровая республика, где прав
 ```
 vechecodex-dao/
 ├── contracts/
-│ ├── VecheToken.sol # Основной soulbound токен (ERC-6884)
-│ ├── verifiers/
-│ │ ├── IVerifier.sol # Интерфейс верификатора
-│ │ ├── GitcoinPassportVerifier.sol # Верификатор Gitcoin Passport
-│ │ ├── WorldIDVerifier.sol # Верификатор World ID (ZK-proof)
-│ │ └── WebOfTrustVerifier.sol # Верификатор сети доверия
-│ └── plugins/
-│ └── VecheVotingPlugin.sol # Кастомный плагин голосования для Aragon
+│   ├── VecheToken.sol                      # Основной soulbound токен (ERC-6884)
+│   ├── plugins/
+│   │   └── VecheVotingPlugin.sol           # Кастомный плагин голосования для Aragon
+│   └── verifiers/
+│       ├── IVerifier.sol                   # Интерфейс верификатора
+│       ├── GitcoinPassportVerifier.sol     # Верификатор Gitcoin Passport
+│       ├── WorldIDVerifier.sol             # Верификатор World ID (ZK-proof)
+│       └── WebOfTrustVerifier.sol          # Верификатор сети доверия
 ├── scripts/
-│ ├── 01-deploy-verifiers.ts # Деплой верификаторов
-│ ├── 02-deploy-token.ts # Деплой токена VECHE
-│ ├── 03-create-dao.ts # Создание DAO в Aragon
-│ └── 04-setup-dao.ts # Настройка DAO
+│   ├── 01-deploy-verifiers.ts              # Деплой верификаторов
+│   ├── 02-deploy-token.ts                  # Деплой токена VECHE
+│   ├── 03-create-dao.ts                    # Создание DAO в Aragon
+│   └── 04-setup-dao.ts                     # Настройка DAO
 ├── test/
-│ └── VecheToken.test.ts # Тесты контракта
+│   └── VecheToken.test.ts                  # Тесты контракта
+├── frontend/
+│   ├── index.html                          # Главная страница
+│   ├── dashboard.html                      # Личный кабинет
+│   ├── voting.html                         # Страница голосования
+│   └── verification.html                   # Страница верификации
 ├── legal/
-│ ├── manifesto.txt # Манифест проекта
-│ ├── manifesto.txt.ots # Сертификат OpenTimestamps (Bitcoin)
-│ └── README-legal.md # Инструкция по проверке подлинности
-├── hardhat.config.ts # Конфигурация Hardhat
-├── package.json # Зависимости проекта
-├── tsconfig.json # Конфигурация TypeScript
-├── .env.example # Шаблон переменных окружения
-├── .gitignore # Игнорируемые файлы
-├── README.md # Документация (этот файл)
-└── LICENSE # Лицензия GPL-3.0
+│   ├── manifesto.txt                       # Манифест проекта
+│   ├── manifesto.txt.ots                   # Сертификат OpenTimestamps (Bitcoin)
+│   └── README-legal.md                     # Инструкция по проверке подлинности
+├── hardhat.config.ts                       # Конфигурация Hardhat
+├── package.json                            # Зависимости проекта
+├── tsconfig.json                           # Конфигурация TypeScript
+├── .env.example                            # Шаблон переменных окружения
+├── .gitignore                              # Игнорируемые файлы
+├── README.md                               # Документация (этот файл)
+└── LICENSE                                 # Лицензия GPL-3.0
 
 ## 🛠️ Технологический стек
 
-- **Solidity 0.8.20** — язык смарт-контрактов
+- **Solidity 0.8.26** — язык смарт-контрактов
 - **Hardhat** — среда разработки и тестирования
 - **Aragon OSx v1.3.0** — фреймворк для DAO
 - **OpenZeppelin Contracts v5** — безопасные базовые контракты
@@ -174,24 +179,20 @@ npx hardhat verify --network arbitrum <CONTRACT_ADDRESS>
 ✅ Завершено
 
 Ядро: VecheToken (ERC-6884 soulbound)
-Верификатор Gitcoin Passport
-Верификатор World ID (ZK-proof)
-Верификатор Web of Trust
+Верификатор Gitcoin Passport, World ID, Web of Trust
 Voting Plugin для Aragon (VecheVotingPlugin.sol)
-Интеграция с Aragon OSx
-Развёртывание на Arbitrum (конфигурация)
-Манифест проекта с фиксацией в Bitcoin
+Интеграция с Aragon OSx и настройка Hardhat (Solidity 0.8.26, Cancun)
+Манифест проекта с фиксацией в Bitcoin (OpenTimestamps)
 Лицензирование (GPL-3.0 + CC BY-SA 4.0)
-Публичный сайт на GitHub Pages
-Упрощение архитектуры (казна в ETH вместо кастомного токена))
+Базовый Frontend (HTML/CSS/JS) и GitHub Pages
+Упрощение архитектуры (казна в ETH вместо кастомного токена)
 
 🔄 В разработке
 
-Frontend (React + wagmi)
-Интеграция с The Graph
+Интеграция фронтенда с реальными адресами контрактов
+Интеграция с The Graph для индексации
 Аудит безопасности
 Регистрация vechecodex.eth в ENS
-Тестовый деплой на Arbitrum Sepolia
 
 ## 📜 Лицензии
 
