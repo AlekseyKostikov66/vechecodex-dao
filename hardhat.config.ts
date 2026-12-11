@@ -8,25 +8,23 @@ const PRIVATE_KEY = process.env.PRIVATE_KEY || "";
 const ARBISCAN_API_KEY = process.env.ARBISCAN_API_KEY || "";
 
 const config: HardhatUserConfig = {
-solidity: {
-  version: "0.8.26",
-  settings: {
-    evmVersion: "cancun",
-    optimizer: {
-      enabled: true,
-      runs: 200,
-      details: {
-        yul: true,
+  solidity: {
+    version: "0.8.26",
+    settings: {
+      evmVersion: "cancun",
+      optimizer: {
+        enabled: true,
+        runs: 200,
       },
     },
-    viaIR: true,
   },
-},
   networks: {
+    // Локальная сеть для тестов (всегда работает, ключ не нужен)
     hardhat: {
-      chainId: 421614,
+      chainId: 31337,
     },
-    ...(PRIVATE_KEY
+    // Сети Arbitrum добавляются ТОЛЬКО если ключ существует и имеет правильную длину (64 символа)
+    ...(PRIVATE_KEY && PRIVATE_KEY.length === 64
       ? {
           arbitrumSepolia: {
             url: "https://sepolia-rollup.arbitrum.io/rpc",
