@@ -214,13 +214,20 @@ Frontend (React + wagmi)
 
 ## 📞 Контакты и ресурсы
 
-🌐 Сайт проекта: https://alekseykostikov66.github.io/vechecodex-dao/
-💻 GitHub: https://github.com/AlekseyKostikov66/vechecodex-dao
+🌐 Сайт проекта: https://alekseykostikov66.github.io/vechecodex-dao-eth/
+
+💻 GitHub: https://github.com/AlekseyKostikov66/vechecodex-dao-eth
+
 📜 Манифест онлайн: https://alekseykostikov66.github.io/vechecodex-dao/legal/manifesto.txt
+
 📱 Telegram: https://t.me/vechecodex
+
 🏛️ DAO: vechecodex.dao.eth (после регистрации)
+
 🌍 Домен: vechecodex.eth (после регистрации)
+
 ---
 
 VECHECODEX DAO © 2026 Aleksey Kostikov. Возвращение Вече.
+
 > *«Вече — это собрание свободных граждан, где голос каждого имеет значение»*
