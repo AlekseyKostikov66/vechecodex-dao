@@ -137,15 +137,19 @@ npx hardhat verify --network arbitrum <CONTRACT_ADDRESS>
 После деплоя зарегистрируйте домены:
 
 1. **`vechecodex.eth`** — основной бренд (через [app.ens.domains](https://app.ens.domains))
-2. **`vechecodex.dao.eth`** — технический адрес DAO (регистрируется автоматически при создании DAO через Aragon)
+2. 
+3. **`vechecodex.dao.eth`** — технический адрес DAO (регистрируется автоматически при создании DAO через Aragon)
 
 ##📜 Манифест и авторство
 
 Манифест проекта зафиксирован в блокчейне Bitcoin через OpenTimestamps и распространяется под лицензией Creative Commons BY-SA 4.0.
 
 📄 Манифест: legal/manifesto.txt
+
 🔐 Сертификат OpenTimestamps: legal/manifesto.txt.ots
+
 📋 Инструкция по проверке: legal/README-legal.md
+
 🌐 Онлайн-версия: https://alekseykostikov66.github.io/vechecodex-dao/
 
 ## 🔐 Безопасность
@@ -214,7 +218,7 @@ Frontend (React + wagmi)
 
 ## 📞 Контакты и ресурсы
 
-🌐 Сайт проекта: https://alekseykostikov66.github.io/vechecodex-dao-eth/
+🌐 Сайт проекта: https://alekseykostikov66.github.io/vechecodex-eth/
 
 💻 GitHub: https://github.com/AlekseyKostikov66/vechecodex-dao-eth
 
