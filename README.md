@@ -1,4 +1,4 @@
-# VECHECODEX DAO
+# VECHECODEX DAO ETH
 
 **Децентрализованная автономная организация с непередаваемым токеном управления VECHE, построенная на Aragon OSx и развёрнутая на Arbitrum One.**
 
